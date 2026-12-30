@@ -1,0 +1,20 @@
+$ npm run demo:catch-bug
+>>> Running Release Gate against deliberately broken draft copy...
+============================================================
+RELEASE GATE RUNNER (Isolated temp workspace — no real data)
+Temp dir: /tmp/booking-release-gate-reg
+============================================================
+[PASS] GATE-01: Server survives malformed JSON, wrong types, and corrupt storage
+[PASS] GATE-02: Oversized payloads are rejected (413) for both Content-Length and chunked
+[PASS] GATE-03: Results & date calculations are independent of server TZ
+[FAIL] GATE-04: User data is preserved across edits, failed edits, and cancellations
+       Reason: Expected values to be strictly equal:
+
+2 !== 1
+
+[PASS] ISOLATION: Real data directory untouched
+------------------------------------------------------------
+RELEASE GATE DECISION: BLOCKED (3/4 checks passed)
+============================================================
+
+>>> Verified: Release gate blocked the broken build (exit code 1).
