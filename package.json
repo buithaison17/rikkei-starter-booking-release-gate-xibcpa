@@ -1,0 +1,16 @@
+{
+  "name": "starter-booking-release-gate",
+  "version": "1.0.0",
+  "description": "Company room booking web app with automated release gate checks",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/app.test.js",
+    "release-gate": "node scripts/release-gate.js",
+    "demo:catch-bug": "node scripts/simulate-regression.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
