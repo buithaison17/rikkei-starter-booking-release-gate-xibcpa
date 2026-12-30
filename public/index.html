@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đặt Phòng Họp Nội Bộ — Starter Booking App</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <h1>Hệ thống Đặt Phòng Họp Công Ty</h1>
+      <p class="subtitle">Chuẩn hóa UTC • Lưu trữ an toàn • Không mất dữ liệu khi hủy hoặc sửa</p>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="card">
+      <h2 id="form-heading">Tạo lịch đặt phòng mới</h2>
+      <form id="booking-form">
+        <input type="hidden" id="editing-id" value="" />
+        <label>
+          Phòng họp
+          <select id="room" required>
+            <option value="Phòng A1">Phòng A1 (6 người)</option>
+            <option value="Phòng B2">Phòng B2 (12 người)</option>
+            <option value="Hội trường C">Hội trường C (30 người)</option>
+          </select>
+        </label>
+        <label>
+          Tiêu đề cuộc họp
+          <input type="text" id="title" maxlength="120" placeholder="Ví dụ: Họp review sprint" required />
+        </label>
+        <div class="row">
+          <label>
+            Người đặt
+            <input type="text" id="userName" maxlength="80" placeholder="Nguyễn Văn A" required />
+          </label>
+          <label>
+            Email công ty
+            <input type="email" id="userEmail" maxlength="120" placeholder="a.nguyen@company.vn" required />
+          </label>
+        </div>
+        <div class="row">
+          <label>
+            Bắt đầu (giờ địa phương của bạn)
+            <input type="datetime-local" id="startLocal" required />
+          </label>
+          <label>
+            Kết thúc (giờ địa phương của bạn)
+            <input type="datetime-local" id="endLocal" required />
+          </label>
+        </div>
+        <label>
+          Ghi chú
+          <textarea id="notes" rows="2" maxlength="500" placeholder="Thiết bị cần chuẩn bị..."></textarea>
+        </label>
+        <div class="actions">
+          <button type="submit" id="submit-btn">Đặt phòng</button>
+          <button type="button" id="cancel-edit-btn" class="secondary hidden">Hủy chỉnh sửa</button>
+        </div>
+        <p id="form-message" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h2>Danh sách lịch đặt</h2>
+        <select id="status-filter" aria-label="Lọc trạng thái">
+          <option value="">Tất cả (bao gồm đã hủy)</option>
+          <option value="confirmed">Đang hiệu lực</option>
+          <option value="cancelled">Đã hủy (lưu lịch sử)</option>
+        </select>
+      </div>
+      <div id="booking-list" class="booking-list"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
